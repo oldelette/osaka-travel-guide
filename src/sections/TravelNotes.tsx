@@ -40,14 +40,14 @@ export default function TravelNotes() {
       <article className="guide-panel" id="transit-guide" aria-labelledby="transit-title">
         <span className="section-label">ARRIVAL & TRANSIT NOTES</span>
         <h2 id="transit-title">關西移動筆記</h2>
-        <div className="guide-row"><b>京都行程</b><p>清水寺和服拍攝與中午會合時間已固定；景點分散，金閣寺依拍攝結束時間及當日交通彈性取捨。</p></div>
+        <div className="guide-row"><b>京都行程</b><p>先到瑠璃和服店租借，主線走清水寺與東山，17:00 前還衣。伏見稻荷、錦市場與金閣寺分布在不同區域，依交通時間取捨。</p></div>
         <div className="guide-row"><b>大型行李</b><p>四人帶大型行李時，可選 Rapi:t 指定席預留座位；若轉乘 Metro 不便，也可從南海難波直接搭計程車到住宿。</p></div>
         <AirportRouteGuide />
         <div className="other-routes">
           <h3>其他每日移動</h3>
-          <a href={directionsUrl(2)} target="_blank" rel="noreferrer"><span><b>DAY 02 · 大阪往返京都</b><small>清水寺 → 拍攝會合點 → 金閣寺；京都市內需轉乘，依時間彈性取捨</small></span><MapPin size={17}/></a>
+          <a href={directionsUrl(2)} target="_blank" rel="noreferrer"><span><b>DAY 02 · 大阪往返京都</b><small>瑠璃和服 → 清水寺・東山 → 伏見稻荷 → 京都站；金閣寺視時間替換</small></span><MapPin size={17}/></a>
           <a href={directionsUrl(3)} target="_blank" rel="noreferrer"><span><b>DAY 03 · 住宿 → USJ</b><small>依 Google Maps 當日列車建議前往 Universal City，回程同路線返回</small></span><MapPin size={17}/></a>
-          <a href={directionsUrl(4)} target="_blank" rel="noreferrer"><span><b>DAY 04 · 勝尾寺與市區</b><small>先去勝尾寺；市場擇一，梅田與中之島依體力安排</small></span><MapPin size={17}/></a>
+          <a href={directionsUrl(4)} target="_blank" rel="noreferrer"><span><b>DAY 04 · 勝尾寺與市區</b><small>市場擇一後前往勝尾寺；梅田挑選幾處，晚上看中之島或御堂筋燈飾</small></span><MapPin size={17}/></a>
           <a href={directionsUrl(5)} target="_blank" rel="noreferrer"><span><b>DAY 05 · 住宿 → 關西機場</b><small>預計 08:00–08:15 離開住宿，目標 09:00–09:30 抵達航廈</small></span><MapPin size={17}/></a>
         </div>
         <div className="mt-5 flex items-start gap-2 border-t border-[var(--line)] pt-4 text-[9px] leading-6 text-[#737c77]">

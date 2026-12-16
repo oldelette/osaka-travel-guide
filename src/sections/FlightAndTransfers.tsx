@@ -10,7 +10,7 @@ export default function FlightAndTransfers() {
         <article className="flight-item">
           <span>去程 · 12.23（三）</span>
           <strong>TPE T1 <i>→</i> KIX T1</strong>
-          <small>泰國越捷航空 VZ566 · 經濟艙 · 波音 737<br />起飛 06:05　抵達 09:30</small>
+          <small>泰國越捷航空 VZ566 · 經濟艙 · 波音 737<br />起飛 06:05　抵達約 09:00</small>
         </article>
         <div className="flight-route" aria-hidden="true">✦</div>
         <article className="flight-item">
