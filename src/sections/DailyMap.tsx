@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { days } from '../data/itinerary';
 import type { DayPlan, Stop } from '../types';
+import TransportDetails from '../components/TransportDetails';
 
 const TILE = 256;
 const worldSize = (zoom: number) => TILE * 2 ** zoom;
@@ -89,7 +90,7 @@ function TileMap({ stops, selectedIndex, onSelect, unavailable, onTileError }: T
         const colocated = located.filter(({ stop: other }) => stop.latitude === other.latitude && stop.longitude === other.longitude);
         const slot = colocated.findIndex(({ index: otherIndex }) => otherIndex === index);
         const offset = colocated.length > 1 ? (slot - (colocated.length - 1) / 2) * 42 : 0;
-        return <button key={`${index}-${stop.title}`} type="button" className={`itinerary-marker ${selectedIndex === index ? 'active' : ''}`} onPointerDown={(event) => event.stopPropagation()} onClick={() => onSelect(index)} style={{ left: point.x + offset, top: point.y }} aria-label={`${index + 1} ${stop.title}`}>{index + 1}</button>;
+        return <button key={`${index}-${stop.title}`} type="button" className={`itinerary-marker ${stop.optional ? 'optional' : ''} ${selectedIndex === index ? 'active' : ''}`} onPointerDown={(event) => event.stopPropagation()} onClick={() => onSelect(index)} style={{ left: point.x + offset, top: point.y }} aria-label={`${index + 1} ${stop.title}${stop.optional ? '，彈性備選' : ''}`}>{index + 1}</button>;
       })}
     </div>
     <div className="map-zoom-controls"><button type="button" aria-label="放大地圖" onClick={() => setZoom((value) => Math.min(18, value + 1))}>+</button><button type="button" aria-label="縮小地圖" onClick={() => setZoom((value) => Math.max(3, value - 1))}>−</button></div>
@@ -115,11 +116,11 @@ export default function DailyMap({ day, selectedIndex, onSelect, onDayChange }: 
     <p className="daily-map-theme">{day.theme}<span>{day.stops.length} 個行程項目</span></p>
     <div className="daily-map-layout">
       <div className="map-place-list" aria-label={`${day.theme}景點清單`}>
-        {day.stops.map((stop, index) => <button type="button" key={`${day.day}-${stop.title}`} className={`map-place-row ${selectedIndex === index ? 'selected' : ''}`} onClick={() => onSelect(index)}><span className="map-place-number">{stop.latitude !== undefined ? index + 1 : '—'}</span><span className="map-place-copy"><b>{stop.title}</b><small>{stop.time}{stop.category ? ` · ${stop.category}` : ''}</small></span>{stop.latitude === undefined && <small className="map-pending">{stop.map ? '座標待確認' : '行程資訊'}</small>}</button>)}
-        {selectedIndex !== null && day.stops[selectedIndex] && <div className="map-place-detail"><span className="section-label">{day.stops[selectedIndex].time} {day.stops[selectedIndex].category ? `· ${day.stops[selectedIndex].category}` : ''}</span><h3>{day.stops[selectedIndex].title}</h3>{day.stops[selectedIndex].nameEn && <p className="map-place-english">{day.stops[selectedIndex].nameEn}</p>}<p>{day.stops[selectedIndex].description}</p>{day.stops[selectedIndex].transit && <p className="map-transit"><b>交通備註</b>{day.stops[selectedIndex].transit}</p>}{day.stops[selectedIndex].map && <a href={day.stops[selectedIndex].map} target="_blank" rel="noopener noreferrer" onClick={(event) => { if (!navigator.onLine) { event.preventDefault(); setGoogleMapsOffline(true); } }}>Google Maps 導航 ↗</a>}</div>}
+        {day.stops.map((stop, index) => <button type="button" key={`${day.day}-${stop.title}`} className={`map-place-row ${stop.optional ? 'map-place-optional' : ''} ${selectedIndex === index ? 'selected' : ''}`} onClick={() => onSelect(index)}><span className="map-place-number">{stop.latitude !== undefined ? index + 1 : '—'}</span><span className="map-place-copy"><b>{stop.title}{stop.optional && <em>備選</em>}</b><small>{stop.time}{stop.category ? ` · ${stop.category}` : ''}</small></span>{stop.latitude === undefined && <small className="map-pending">{stop.map ? '座標待確認' : '行程資訊'}</small>}</button>)}
+        {selectedIndex !== null && day.stops[selectedIndex] && <div className="map-place-detail"><span className="section-label">{day.stops[selectedIndex].time} {day.stops[selectedIndex].category ? `· ${day.stops[selectedIndex].category}` : ''}</span><h3>{day.stops[selectedIndex].title}</h3>{day.stops[selectedIndex].nameEn && <p className="map-place-english">{day.stops[selectedIndex].nameEn}</p>}<p>{day.stops[selectedIndex].description}</p>{day.stops[selectedIndex].transport && <TransportDetails details={day.stops[selectedIndex].transport} />}{day.stops[selectedIndex].transit && <p className="map-transit"><b>交通備註</b>{day.stops[selectedIndex].transit}</p>}{day.stops[selectedIndex].map && <a href={day.stops[selectedIndex].map} target="_blank" rel="noopener noreferrer" onClick={(event) => { if (!navigator.onLine) { event.preventDefault(); setGoogleMapsOffline(true); } }}>Google Maps 導航 ↗</a>}</div>}
       </div>
       <div className="daily-map-frame"><TileMap key={day.day} stops={day.stops} selectedIndex={selectedIndex} onSelect={onSelect} unavailable={tilesUnavailable} onTileError={() => setTilesUnavailable(true)} />{located === 0 && <div className="map-empty-overlay">此日尚無已確認座標的景點</div>}{googleMapsOffline && <div className="map-offline-overlay">離線時無法開啟 Google Maps 導航，請連線後重試。</div>}<div className="map-attribution-overlay">景點間不繪製路線</div></div>
     </div>
-    <p className="map-transport-note">交通資訊沿用各站行程備註；未提供可靠路線資料的路段不繪製連線。底圖需要網路，離線時行程與景點文字仍可查看。</p>
+    <p className="map-transport-note">地圖 marker 對應左側行程卡；標示「備選」的點不會自動加入主線，請依上方各方案 Google Maps 路線選擇。底圖不繪製景點間路線，需連線使用。</p>
   </section>;
 }

@@ -5,6 +5,7 @@ import postcss from 'postcss';
 
 const css = postcss.parse(readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8'));
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const dailyMap = readFileSync(new URL('../src/sections/DailyMap.tsx', import.meta.url), 'utf8');
 
 function mediaApplies(params, width) {
   const max = params.match(/max-width\s*:\s*(\d+)px/);
@@ -100,4 +101,13 @@ test('search submits the query to Google in a new tab instead of filtering guide
   assert.match(app, /className="print-button"/);
   assert.match(app, /aria-label="下載 PDF／列印"/);
   assert.doesNotMatch(app, /searchItems|searchResults/);
+});
+
+test('route alternatives and transport tables keep a single-column mobile layout', () => {
+  assert.match(declarations('.day-route-links', 1440).get('grid-template-columns'), /auto-fit/);
+  assert.equal(declarations('.day-route-links', 390).get('grid-template-columns'), '1fr');
+  assert.equal(declarations('.transport-detail-row', 390).get('display'), 'grid');
+  assert.match(declarations('.transport-detail-row', 390).get('grid-template-columns'), /82px/);
+  assert.match(dailyMap, /stop\.optional \? 'optional'/);
+  assert.match(dailyMap, /不會自動加入主線/);
 });

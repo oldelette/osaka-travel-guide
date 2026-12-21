@@ -2,7 +2,7 @@ import { ExternalLink, MapPin, TrainFront } from '../icons';
 import { restaurants } from '../data/restaurants';
 import AirportRouteGuide from '../components/AirportRouteGuide';
 import Photo from '../components/Photo';
-import { directionsUrl } from '../data/dayRoutes';
+import { dayRoutes, directionsUrl } from '../data/dayRoutes';
 
 const mapLink = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
@@ -45,10 +45,7 @@ export default function TravelNotes() {
         <AirportRouteGuide />
         <div className="other-routes">
           <h3>其他每日移動</h3>
-          <a href={directionsUrl(2)} target="_blank" rel="noreferrer"><span><b>DAY 02 · 大阪往返京都</b><small>瑠璃和服 → 清水寺・東山 → 伏見稻荷 → 京都站；金閣寺視時間替換</small></span><MapPin size={17}/></a>
-          <a href={directionsUrl(3)} target="_blank" rel="noreferrer"><span><b>DAY 03 · 住宿 → USJ</b><small>依 Google Maps 當日列車建議前往 Universal City，回程同路線返回</small></span><MapPin size={17}/></a>
-          <a href={directionsUrl(4)} target="_blank" rel="noreferrer"><span><b>DAY 04 · 勝尾寺與市區</b><small>市場擇一後前往勝尾寺；梅田挑選幾處，晚上看中之島或御堂筋燈飾</small></span><MapPin size={17}/></a>
-          <a href={directionsUrl(5)} target="_blank" rel="noreferrer"><span><b>DAY 05 · 住宿 → 關西機場</b><small>預計 08:00–08:15 離開住宿，目標 09:00–09:30 抵達航廈</small></span><MapPin size={17}/></a>
+          {[2, 3, 4, 5].flatMap((day) => (dayRoutes[day] ?? []).map((route) => <div className="travel-route-option" key={route.id}><b>DAY 0{day} · {route.label}</b><small>{route.summary}</small>{route.legs ? route.legs.map((leg, legIndex) => <a href={directionsUrl(day, route.id, legIndex)} target="_blank" rel="noreferrer" key={leg.label}><span>{leg.label}</span><MapPin size={15}/></a>) : <a href={directionsUrl(day, route.id)} target="_blank" rel="noreferrer"><span>開啟 Google Maps 路線</span><MapPin size={15}/></a>}</div>))}
         </div>
         <div className="mt-5 flex items-start gap-2 border-t border-[var(--line)] pt-4 text-[9px] leading-6 text-[#737c77]">
           <TrainFront className="mt-1 shrink-0 text-[var(--orange)]" size={15} />
