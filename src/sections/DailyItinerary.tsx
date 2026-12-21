@@ -4,6 +4,11 @@ import Photo from '../components/Photo';
 import StatusBadge from '../components/StatusBadge';
 import TransportDetails from '../components/TransportDetails';
 import { dayRoutes, directionsUrl } from '../data/dayRoutes';
+import type { DayRoute } from '../data/dayRoutes';
+
+function RouteOption({ day, route }: { day: number; route: DayRoute }) {
+  return <div className="day-route-option"><b>{route.label}</b><small>{route.summary}</small>{route.legs?.length ? <details className="route-legs"><summary>查看各段地圖（{route.legs.length}）</summary><div>{route.legs.map((leg, legIndex) => <a className="touch-link day-route-link" href={directionsUrl(day, route.id, legIndex)} target="_blank" rel="noreferrer" key={leg.label}><MapPin size={14}/><span>{leg.label}</span><ExternalLink size={12}/></a>)}</div></details> : <a className="touch-link day-route-link" href={directionsUrl(day, route.id)} target="_blank" rel="noreferrer"><MapPin size={14}/><span>開啟 Google Maps 路線</span><ExternalLink size={12}/></a>}</div>;
+}
 
 interface DailyItineraryProps { selectedDay: number; selectedIndex: number | null; onSelectStop: (day: number, index: number) => void }
 export default function DailyItinerary({ selectedDay, selectedIndex, onSelectStop }: DailyItineraryProps) {
@@ -19,7 +24,10 @@ export default function DailyItinerary({ selectedDay, selectedIndex, onSelectSto
               <div className="day-quick-facts">
                 <span><b>當日重點</b>{day.day === 1 ? '09:00 抵達、難波寄放行李；入住後依體力選大阪城或新世界' : day.day === 2 ? '瑠璃和服、清水寺與東山；17:00 前歸還和服' : day.day === 3 ? 'USJ 全日，園區內依票券安排' : day.day === 4 ? '市場擇一、勝尾寺、梅田與冬季燈飾' : '退房前往 KIX，當日不安排觀光'}</span>
                 <span><b>主要移動</b>{day.day === 2 ? '大阪往返京都；市區景點分散，留意轉乘與移動緩衝' : day.day === 3 ? 'JR／園區步行' : day.day === 4 ? '公車與市區電車；分區安排' : day.day === 5 ? '南海電鐵／機場交通' : '大阪市區電車與步行'}</span>
-                <div className="day-route-links" aria-label={`DAY 0${day.day} Google Maps 路線`}>{(dayRoutes[day.day] ?? []).map((route) => <div className="day-route-option" key={route.id}><b>{route.label}</b><small>{route.summary}</small><div>{route.legs?.length ? route.legs.map((leg, legIndex) => <a className="touch-link day-route-link" href={directionsUrl(day.day, route.id, legIndex)} target="_blank" rel="noreferrer" key={leg.label}><MapPin size={14}/><span>{leg.label}</span><ExternalLink size={12}/></a>) : <a className="touch-link day-route-link" href={directionsUrl(day.day, route.id)} target="_blank" rel="noreferrer"><MapPin size={14}/><span>開啟 Google Maps 路線</span><ExternalLink size={12}/></a>}</div></div>)}</div>
+                <div className="day-route-links" aria-label={`DAY 0${day.day} Google Maps 路線`}>
+                  {(dayRoutes[day.day] ?? []).slice(0, 1).map((route) => <RouteOption key={route.id} day={day.day} route={route} />)}
+                  {(dayRoutes[day.day] ?? []).length > 1 && <details className="day-route-alternatives"><summary>其他路線（{(dayRoutes[day.day] ?? []).length - 1}）</summary>{(dayRoutes[day.day] ?? []).slice(1).map((route) => <RouteOption key={route.id} day={day.day} route={route} />)}</details>}
+                </div>
               </div>
             </div>
             <span className="big-day" aria-hidden="true">0{day.day}</span>
