@@ -93,3 +93,10 @@ html{scroll-padding-top:88px}
 .route-legs{margin-top:5px}.route-legs>summary{min-height:34px;display:flex;align-items:center;cursor:pointer;color:#9d674d;font-size:11px}.route-legs>div{display:grid;gap:4px}.day-route-alternatives .route-legs>summary{font-size:12px}
 .day-heading>div:first-child{min-width:0;flex:1}.day-heading>.big-day{flex:none;margin-left:clamp(16px,3vw,44px)}.day-quick-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.day-quick-facts>.day-route-links{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}.day-route-option,.day-route-option>*{min-width:0}.day-route-option>small,.transport-details>summary>span{overflow-wrap:anywhere}
 @media(max-width:860px){.day-quick-facts{grid-template-columns:minmax(0,1fr)}.day-quick-facts>.day-route-links{grid-column:1}}
+@media(max-width:860px){
+  .main-content{min-width:0;width:100%;font-size:16px}
+  .main-content :is(.day-heading p,.day-note p,.stop-content>p,.map-place-detail>p,.map-transport-note,.day-teaser small,.day-route-option>b,.day-route-option>small,.route-legs>summary,.day-route-alternatives>summary,.transport-details>summary,.transport-details>summary>span,.transport-walk-summary,.transport-compact-summary,.stop-time,.map-place-copy small,.map-pending,.map-day-tabs button span,.map-day-tabs button small,.daily-map-theme span){font-size:14px!important;line-height:1.65}
+  .main-content .stop-title h3{font-size:18px!important;line-height:1.45}
+  .main-content :is(.daily-map-itinerary,.daily-map-section,.daily-map-layout,.map-place-detail,.day-heading>div:first-child){min-width:0;max-width:100%}
+  .main-content :is(.day-heading h2,.day-heading p,.stop-content>p,.map-place-detail>p,.day-route-option>small){overflow-wrap:anywhere}
+}

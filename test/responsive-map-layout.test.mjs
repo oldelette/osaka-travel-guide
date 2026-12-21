@@ -131,3 +131,9 @@ test('daily heading and route summaries shrink without overlapping on desktop or
   assert.match(declarations('.day-quick-facts', 390).get('grid-template-columns'), /minmax\(0,1fr\)/);
   assert.equal(declarations('.day-route-links', 390).get('grid-template-columns'), '1fr');
 });
+
+test('mobile itinerary and map supporting text stays readable and wraps inside the viewport', () => {
+  assert.equal(declarations('.main-content .stop-title h3', 390).get('font-size'), '18px');
+  assert.match(declarations('.main-content :is(.day-heading p,.day-note p,.stop-content>p,.map-place-detail>p,.map-transport-note,.day-teaser small,.day-route-option>b,.day-route-option>small,.route-legs>summary,.day-route-alternatives>summary,.transport-details>summary,.transport-details>summary>span,.transport-walk-summary,.transport-compact-summary,.stop-time,.map-place-copy small,.map-pending,.map-day-tabs button span,.map-day-tabs button small,.daily-map-theme span)', 390).get('font-size'), /14px/);
+  assert.equal(declarations('.main-content :is(.day-heading h2,.day-heading p,.stop-content>p,.map-place-detail>p,.day-route-option>small)', 390).get('overflow-wrap'), 'anywhere');
+});
