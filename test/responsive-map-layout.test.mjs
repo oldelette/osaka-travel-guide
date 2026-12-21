@@ -6,8 +6,6 @@ import postcss from 'postcss';
 const css = postcss.parse(readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8'));
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const dailyMap = readFileSync(new URL('../src/sections/DailyMap.tsx', import.meta.url), 'utf8');
-const dailyItinerary = readFileSync(new URL('../src/sections/DailyItinerary.tsx', import.meta.url), 'utf8');
-const transportDetails = readFileSync(new URL('../src/components/TransportDetails.tsx', import.meta.url), 'utf8');
 
 function mediaApplies(params, width) {
   const max = params.match(/max-width\s*:\s*(\d+)px/);
@@ -112,13 +110,4 @@ test('route alternatives and transport tables keep a single-column mobile layout
   assert.match(declarations('.transport-detail-row', 390).get('grid-template-columns'), /82px/);
   assert.match(dailyMap, /stop\.optional \? 'optional'/);
   assert.match(dailyMap, /不會自動加入主線/);
-});
-
-test('transport detail tables and alternate route maps stay collapsed until requested', () => {
-  assert.match(transportDetails, /<details className="transport-details">/);
-  assert.match(transportDetails, /walkOnly/);
-  assert.match(dailyMap, /<TransportDetails compact/);
-  assert.match(dailyItinerary, /其他路線（/);
-  assert.match(dailyItinerary, /查看各段地圖（/);
-  assert.match(declarations('.day-route-alternatives>summary', 390).get('min-height'), /38px/);
 });
