@@ -41,7 +41,7 @@ export default function TravelNotes() {
         <span className="section-label">ARRIVAL & TRANSIT NOTES</span>
         <h2 id="transit-title">關西移動筆記</h2>
         <div className="guide-row"><b>京都行程</b><p>先到瑠璃和服店租借，主線走清水寺與東山，17:00 前還衣。伏見稻荷、錦市場與金閣寺分布在不同區域，依交通時間取捨。</p></div>
-        <div className="guide-row"><b>大型行李</b><p>四人帶大型行李時，可選 Rapi:t 指定席預留座位；若轉乘 Metro 不便，也可從南海難波直接搭計程車到住宿。</p></div>
+        <div className="guide-row"><b>大型行李</b><p>四人帶大型行李時，可選 Rapi:t 指定席預留座位；抵達南海難波後步行約 15–20 分鐘至住宿，或搭空港急行後轉乘 Metro 至日本橋再步行。</p></div>
         <AirportRouteGuide />
         <div className="other-routes">
           <h3>其他每日移動</h3>

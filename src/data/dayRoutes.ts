@@ -3,9 +3,9 @@ export interface DayRoute { id: string; label: string; summary: string; origin: 
 const route = (id: string, label: string, summary: string, origin: string, destination: string, waypoints: string[] = [], mode: DayRoute['mode'] = 'transit', legs?: DayRouteLeg[]): DayRoute => ({ id, label, summary, origin, destination, waypoints, mode, legs });
 export const dayRoutes: Record<number, DayRoute[]> = {
   1: [
-    route('rapit-taxi', 'A｜Rapi:t＋計程車', 'Rapi:t 到南海難波；計程車到飯店', 'Kansai Airport Station', 'Apartment Hotel 11 Dotonbori 8', [], 'transit', [
+    route('rapit-walk', 'A｜Rapi:t＋步行', 'Rapi:t 到南海難波；步行前往飯店', 'Kansai Airport Station', 'Apartment Hotel 11 Dotonbori 8', [], 'transit', [
       { label: 'Rapi:t｜關西機場→南海難波', origin: 'Kansai Airport Station', destination: 'Nankai Namba Station', mode: 'transit' },
-      { label: '計程車｜南海難波→飯店', origin: 'Nankai Namba Station', destination: 'Apartment Hotel 11 Dotonbori 8', mode: 'driving' },
+      { label: '步行｜南海難波→飯店', origin: 'Nankai Namba Station', destination: 'Apartment Hotel 11 Dotonbori 8', mode: 'walking' },
     ]),
     route('express-metro', 'B｜空港急行＋地鐵', '空港急行到南海難波；千日前線到日本橋，再步行', 'Kansai Airport Station', 'Apartment Hotel 11 Dotonbori 8', ['Nankai Namba Station', 'Namba Station Osaka Metro', 'Nippombashi Station Osaka'], 'transit', [
       { label: '空港急行｜關西機場→南海難波', origin: 'Kansai Airport Station', destination: 'Nankai Namba Station', mode: 'transit' },
@@ -34,8 +34,8 @@ export const dayRoutes: Record<number, DayRoute[]> = {
     route('katsuoji-only', 'C｜直接前往勝尾寺', '略過市場，依巴士時間前往箕面萱野', 'Apartment Hotel 11 Dotonbori 8', 'Nakanoshima Park Osaka', ['Minoh-Kayano Station', 'Katsuoji Temple', 'Hankyu Umeda Main Store']),
   ],
   5: [
-    route('return-taxi-rapit', '推薦｜計程車＋Rapi:t', '飯店計程車至南海難波；Rapi:t 直達機場', 'Apartment Hotel 11 Dotonbori 8', 'Kansai Airport Terminal 1', [], 'transit', [
-      { label: '計程車｜飯店→南海難波', origin: 'Apartment Hotel 11 Dotonbori 8', destination: 'Nankai Namba Station', mode: 'driving' },
+    route('return-walk-rapit', '推薦｜步行＋Rapi:t', '步行至南海難波；Rapi:t 直達機場', 'Apartment Hotel 11 Dotonbori 8', 'Kansai Airport Terminal 1', [], 'transit', [
+      { label: '步行｜飯店→南海難波', origin: 'Apartment Hotel 11 Dotonbori 8', destination: 'Nankai Namba Station', mode: 'walking' },
       { label: 'Rapi:t｜南海難波→關西機場', origin: 'Nankai Namba Station', destination: 'Kansai Airport Terminal 1', mode: 'transit' },
     ]),
     route('return-walk-express', '省車資｜步行＋空港急行', '步行至南海難波；空港急行直達機場', 'Apartment Hotel 11 Dotonbori 8', 'Kansai Airport Terminal 1', ['Nankai Namba Station'], 'transit', [
