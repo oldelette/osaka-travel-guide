@@ -122,3 +122,12 @@ test('transport detail tables and alternate route maps stay collapsed until requ
   assert.match(dailyItinerary, /查看各段地圖（/);
   assert.match(declarations('.day-route-alternatives>summary', 390).get('min-height'), /38px/);
 });
+
+test('daily heading and route summaries shrink without overlapping on desktop or mobile', () => {
+  assert.equal(declarations('.day-heading>div:first-child', 1440).get('min-width'), '0');
+  assert.equal(declarations('.day-heading>.big-day', 1024).get('flex'), 'none');
+  assert.match(declarations('.day-quick-facts', 1024).get('grid-template-columns'), /minmax\(0,1fr\)/);
+  assert.equal(declarations('.day-quick-facts>.day-route-links', 1024).get('grid-column'), '1/-1');
+  assert.match(declarations('.day-quick-facts', 390).get('grid-template-columns'), /minmax\(0,1fr\)/);
+  assert.equal(declarations('.day-route-links', 390).get('grid-template-columns'), '1fr');
+});
